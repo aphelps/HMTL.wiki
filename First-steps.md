@@ -24,14 +24,14 @@ There are a bunch of Arduino libraries required for all this, which should be in
 
 There is a firmware sketch combined with a python script that is used to upload a configuration (defined in JSON) to be stored in the board's EEPROM.
 
-* Upload the firmware
+### Upload the firmware
 ```
 $ cd HMTL/platformio/HMTLPythonConfig
 $ platformio run -t upload --upload-port <port> -e <mcu>
 (<mcu> is likely "nano" or "mini" depending on the arduino variant on the board)
 ```
 
-* Upload a configuration file
+### Upload a configuration file
 
 There are a number of JSON config files in https://github.com/aphelps/HMTL/tree/master/python/configs.
 
@@ -43,3 +43,13 @@ $ HMTLConfig -f <JSON file> -i <device ID> -a <device address>
 ```
 
 This should connect to the serial port, do a brief handshake to verify the connection, read the current config (if any) and then convert the JSON file into the binary format that is sent to the board.  By default this configuration isn't stored on the board, to cause it to be written add the `-w/--write` option.  To only read and display (in poorly format text) the current configuration specify use `-p/--print' without the '-f' option.
+
+### Upload the test bringup script
+
+The [bringup script](https://github.com/aphelps/HMTL/blob/master/setup/HMTL_Bringup/HMTL_Bringup.ino) will flash any configured LEDs through a R/G/B/Wh cycle as well as send and listen to messages over the RS485 interface
+
+```
+$ cd HMTL/platformio/HMTL_Bringup
+$ platformio run -t upload --upload-port <port> -e <mcu>
+$ TailArduino -d <port>
+```
