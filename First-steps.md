@@ -50,6 +50,21 @@ The [bringup script](https://github.com/aphelps/HMTL/blob/master/setup/HMTL_Brin
 
 ```
 $ cd HMTL/platformio/HMTL_Bringup
-$ platformio run -t upload --upload-port <port> -e <mcu>
+$ platformio run -t upload [--upload-port <port>] -e <mcu>
 $ TailArduino -d <port>
+(<mcu> is likely "nano" or "mini" depending on the arduino variant on the board)
 ```
+
+If you have multiple boards running this bringup sketch, connect their A/B comm lines (A to A, B to B) and power them with a shared ground.  If the RS485 communications are working then the serial output should indicate that it's receiving data.
+
+## Full module code
+
+This [generic module code](https://github.com/aphelps/HMTL/blob/master/HMTL_Module/HMTL_Module.ino) provides a template for an application-specific module, but in itself provides mechanism for handling a decent set of commands.  This is the code that Adam uses to control flame effects and 12V LEDs.
+
+```
+$ cd HMTL/platformio/HMTL_Module/
+$ platformio run -t upload [--upload-port <port>] -e <mcu>
+(<mcu> is likely "nano" or "mini" depending on the arduino variant on the board)
+```
+
+There is then a script which attaches to the port and communicates with the board via its serial connection, and messages that use the broadcast address or an address that is not that of the board will be forwarded to connected modules via every non-serial communication port that is configured.
