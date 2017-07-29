@@ -38,6 +38,8 @@ There are a number of JSON config files in https://github.com/aphelps/HMTL/tree/
 * For the trigger boards: https://github.com/aphelps/HMTL/blob/master/python/configs/HMTLTriggerBoard_r3.json
 * For the LED controller boards: https://github.com/aphelps/HMTL/blob/master/python/configs/HMTLBoard_v4.json
 
+**Note: Currently the configuration program may not successfully connect to the board on the first try, if it times out immediately repeat**
+
 ```
 $ HMTLConfig -f <JSON file> -i <device ID> -a <device address>
 ```
